@@ -1,78 +1,285 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0a12" />
+    <meta
+      name="description"
+      content="Explore, shape, and capture your own procedural universe with Asterism Studio."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Asterism Studio — Procedural Universe Creator"
+    />
+    <meta
+      property="og:description"
+      content="Explore eight cosmic scenes, compose layered starfields, and capture your universe in high resolution."
+    />
+    <meta property="og:image" content="./brand/social-preview.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Asterism Studio with a violet nebula and an eclipsed planet"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/brand/asterism.svg" type="image/svg+xml" />
+    <title>Asterism Studio — Procedural Universe Creator</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="identity">
+        <img src="/brand/asterism.svg" alt="" width="40" height="40" />
+        <div><strong>Asterism</strong><span>UNIVERSE STUDIO</span></div>
+      </div>
+      <div class="top-actions">
+        <button id="library-button" class="button ghost" type="button">
+          <span data-icon="folder"></span><span>My scenes</span>
+        </button>
+        <button
+          id="settings-button"
+          class="button ghost"
+          type="button"
+          aria-controls="inspector"
+          aria-expanded="true"
+          hidden
+        >
+          <span data-icon="sliders"></span><span>Controls</span>
+        </button>
+        <button id="export-button" class="button primary" type="button">
+          <span data-icon="download"></span><span>Export</span>
+        </button>
+      </div>
+    </header>
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./images/blackhole.png" type="image/x-icon">
-    <title>Space</title>
-    <link rel="stylesheet" href="main.css">
-</head>
-
-<body id="body">
-    <canvas id="space"></canvas>
-
-    <div id="settings">
-        <img src="./images/filter.webp" alt="">
-    </div>
-
-    <div id="settingsPopUp">
-        <div id="closePopUpContainer">
-            <div id="addBackLayerIcon">Add Back Layer</div>
-            <div id="addFrontLayerIcon">Add Front Layer</div>
-            <div id="closePopUpIcon">&times;</div>
-        </div>
-        <div class="changeBGcolor">
-          Background Color <input type="color" value="#000000" id="changeBGcolor">
-        </div>
-        <div id="settingsPopUpContentContainer"></div>
-    </div>
-
-    <div id="outerPopUp">
-        <div id="addLayerPopUp">
-            <div id="closeLayerPopUpContainer">
-                <div id="closeLayerPopUpIcon">&times;</div>
+    <main class="workspace">
+      <div class="editor" id="editor">
+        <section class="stage" id="stage" aria-labelledby="scene-title">
+          <canvas
+            id="space"
+            tabindex="0"
+            aria-label="Scene camera. Use arrow keys to move, plus and minus to zoom, and zero to reset."
+            aria-describedby="scene-description"
+            >This visualization needs Canvas 2D support.</canvas
+          >
+          <div class="stage-shade" aria-hidden="true"></div>
+          <div class="stage-top">
+            <div class="live" id="motion-status">
+              <i aria-hidden="true"></i
+              ><span id="motion-status-text">Auto drift</span>
             </div>
-            <div id="layerPopUpContentContainer">
-                <div class="customizeDiv">
-                    Stars count:
-                    <input id="starsCountSetting" type="number" min="1" max="100" value="1" placeholder="1-100">
-                </div>
-                <div class="customizeDiv">
-                    Min radius:
-                    <input id="starMinRadiusSetting" type="number" min="0.1" max="500" value="99" placeholder="0.1-500">
-                </div>
-                <div class="customizeDiv">
-                    Max radius:
-                    <input id="starMaxRadiusSetting" type="number" min="0.1" max="500" value="100"
-                        placeholder="0.1-500">
-                </div>
-                <div class="customizeDiv">
-                    Moving speed:
-                    <input id="starSpeedSetting" type="number" min="0.1" max="100" value="0.1" placeholder="0.1-100">
-                </div>
-                <div class="customizeDiv">
-                    Stars color:
-                    <input id="starColorSetting" type="color" value="#ffff00">
-                </div>
-                <div class="customizeDiv">
-                    Blur:
-                    <input id="starBlurSetting" type="number" min="1" m ax="100" value="30" placeholder="1-100">
-                </div>
-                <div class="customizeDiv">
-                    Shadow color:
-                    <input id="starShadowColorSetting" type="color" value="#ffffff">
-                </div>
+            <div class="stage-actions">
+              <button
+                class="icon-button glass"
+                type="button"
+                id="immersive"
+                aria-label="Distraction-free view"
+                aria-pressed="false"
+              >
+                <span data-icon="eye"></span>
+              </button>
+              <button
+                class="icon-button glass"
+                type="button"
+                id="fullscreen"
+                aria-label="Enter fullscreen"
+              >
+                <span data-icon="expand"></span>
+              </button>
             </div>
-            <div id="saveLayerContainer">
-                <div id="saveLayerBtn">Add</div>
+          </div>
+          <div class="stage-copy">
+            <h1 id="scene-title">Purple Nebula</h1>
+            <p id="scene-description">
+              Violet clouds, newborn stars, and a world in shadow.
+            </p>
+          </div>
+          <div class="stage-bottom">
+            <div class="transport" aria-label="Playback controls" role="group">
+              <button
+                class="icon-button play"
+                id="play"
+                type="button"
+                aria-label="Pause animation"
+              >
+                <span data-icon="pause"></span>
+              </button>
+              <span class="transport-divider" aria-hidden="true"></span>
+              <button
+                class="icon-button"
+                id="reset-camera"
+                type="button"
+                aria-label="Reset camera"
+              >
+                <span data-icon="target"></span>
+              </button>
+              <button
+                class="icon-button"
+                id="zoom-out"
+                type="button"
+                aria-label="Zoom out"
+              >
+                <span data-icon="minus"></span>
+              </button>
+              <button
+                class="icon-button"
+                id="zoom-in"
+                type="button"
+                aria-label="Zoom in"
+              >
+                <span data-icon="plus"></span>
+              </button>
             </div>
+            <span class="camera-help"
+              ><span data-icon="mouse"></span
+              ><span class="mouse-hint">Drag to pan · Scroll to zoom</span
+              ><span class="touch-hint">Drag to pan · Pinch to zoom</span></span
+            >
+          </div>
+          <p id="canvas-error" class="canvas-error" role="alert" hidden></p>
+        </section>
+
+        <aside id="inspector" class="inspector" aria-label="Scene controls">
+          <div class="inspector-heading">
+            <div>
+              <span data-icon="sliders"></span>
+              <h2>Scene controls</h2>
+            </div>
+            <button
+              class="icon-button"
+              id="close-inspector"
+              type="button"
+              aria-label="Collapse scene controls"
+            >
+              <span data-icon="panel"></span>
+            </button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Editor sections">
+            <button
+              id="scene-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="scene-panel"
+            >
+              <span data-icon="spark"></span>Scene
+            </button>
+            <button
+              id="layers-tab"
+              type="button"
+              role="tab"
+              tabindex="-1"
+              aria-selected="false"
+              aria-controls="layers-panel"
+            >
+              <span data-icon="layers"></span>Layers<span
+                id="layer-count"
+                class="tab-count"
+              ></span>
+            </button>
+          </div>
+          <div class="inspector-content" id="inspector-content">
+            <div id="scene-panel" role="tabpanel" aria-labelledby="scene-tab">
+              <div class="field seed-field">
+                <label for="scene-seed">Scene seed</label>
+                <div class="seed-box">
+                  <input
+                    id="scene-seed"
+                    type="text"
+                    maxlength="64"
+                    spellcheck="false"
+                    autocomplete="off"
+                  /><button
+                    type="button"
+                    class="icon-button"
+                    id="random-seed"
+                    aria-label="Randomize scene seed"
+                  >
+                    <span data-icon="shuffle"></span>
+                  </button>
+                </div>
+              </div>
+              <div id="appearance-controls"></div>
+              <div class="field mode-field">
+                <label for="camera-mode">Camera mode</label>
+                <select id="camera-mode">
+                  <option value="drift">Auto drift</option>
+                  <option value="pointer">Pointer parallax</option>
+                  <option value="drag">Manual pan</option>
+                  <option value="flight">Fly through</option>
+                </select>
+              </div>
+              <details class="advanced">
+                <summary>Advanced settings</summary>
+                <div id="advanced-controls"></div>
+              </details>
+            </div>
+            <div
+              id="layers-panel"
+              role="tabpanel"
+              aria-labelledby="layers-tab"
+              hidden
+            >
+              <div id="layer-editor"></div>
+            </div>
+          </div>
+          <div class="inspector-footer">
+            <button id="save-button" class="button outline" type="button">
+              <span data-icon="save"></span>Save scene
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <section class="collection" aria-labelledby="presets-heading">
+        <div class="collection-heading">
+          <div>
+            <span data-icon="compass"></span>
+            <h2 id="presets-heading">Explore scenes</h2>
+          </div>
+          <button id="reset-scene" class="button discreet" type="button">
+            <span data-icon="rotate"></span>Reset defaults
+          </button>
         </div>
-    </div>
+        <div class="presets" id="presets"></div>
+      </section>
+    </main>
 
-    <script src="./js/starAnimation.js"></script>
-    <script src="./js/settings.js"></script>
-</body>
-
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-heading">
+        <h2 id="dialog-title"></h2>
+        <button
+          class="icon-button"
+          id="close-dialog"
+          type="button"
+          aria-label="Close dialog"
+        >
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div id="dialog-content"></div>
+      <div
+        id="dialog-status"
+        class="dialog-status"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </dialog>
+    <input
+      type="file"
+      id="import-file"
+      accept=".json,application/json"
+      hidden
+    />
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <noscript
+      ><p class="canvas-error">
+        Enable JavaScript to use Asterism Studio.
+      </p></noscript
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

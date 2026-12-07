@@ -1,0 +1,21 @@
+{
+  "target": "http://127.0.0.1:4172",
+  "chrome": "158.0.8127.108",
+  "navigationMs": {
+    "domContentLoaded": 225.1,
+    "firstCanvasDraw": 212.1,
+    "firstContentfulPaint": 244
+  },
+  "paintCallsPerSecond": 258.2,
+  "frameGapMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8
+  },
+  "framesOver25Ms": 0,
+  "longTaskMs": 0,
+  "mainThreadTaskMs": 277.33,
+  "canvas": [1440, 900],
+  "retainedJsHeapMiB": 2.19,
+  "errors": []
+}

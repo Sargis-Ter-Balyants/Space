@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><linearGradient id="orbit" x2="0.85" y2="1"><stop stop-color="#e4c7ff"/><stop offset="1" stop-color="#8a64f2"/></linearGradient></defs>
+  <rect width="48" height="48" rx="13" fill="#201536"/>
+  <ellipse cx="24" cy="24" rx="18" ry="8.7" transform="rotate(-35 24 24)" fill="none" stroke="url(#orbit)" stroke-width="1.55"/>
+  <path fill="#f5e8ff" d="M24 12c1.1 8 3.9 10.8 12 12-8.1 1.2-10.9 4-12 12-1.2-8-4-10.8-12-12 8-1.2 10.8-4 12-12Z"/>
+  <circle cx="37.1" cy="15.2" r="2.1" fill="#d1a8ff"/>
+</svg>
