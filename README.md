@@ -69,7 +69,7 @@ The original five raster icons had no documented license or attribution in the r
 
 ## Static hosting and AllMighties
 
-Run `npm ci` and `npm run build`, then serve `dist/` over HTTPS. The Vite build uses relative paths and can be hosted at the domain root or under a directory. For Vercel, the included configuration selects the Vite preset and publishes `dist/`. Set an absolute production URL for `og:image` when the canonical host is approved so external crawlers can resolve the social preview. [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build)
+Run `npm ci` and `npm run build`, then serve `dist/` over HTTPS. The Vite build uses relative paths and can be hosted at the domain root or under a directory. Netlify uses `netlify.toml` to run the Vite build and publish `dist/`. Vercel uses `vercel.json` to select the Vite preset and publish the same directory. Set an absolute production URL for `og:image` when the canonical host is approved so external crawlers can resolve the social preview. [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build)
 
 For an AllMighties product listing, use **Asterism Studio** as the title, the opening description above, and the SVG mark or social preview. A standalone product URL keeps the studio, browser storage, and downloads together. If AllMighties chooses to embed the studio later, grant the frame fullscreen permission and verify browser storage and download behavior for the selected hosting origins. The versioned scene JSON is the portable format for sharing presets across origins.
 
