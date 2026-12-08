@@ -85,6 +85,7 @@ library = storage
   ? loadLibrary(storage)
   : { version: VERSION, current: defaultScene, saved: [] };
 let scene = library.current;
+let savedLibrary = library;
 let engine: Engine | undefined;
 let paused = false;
 let noticeTimer = 0;
@@ -114,6 +115,7 @@ function persist() {
   if (!storage) return false;
   try {
     storeLibrary(storage, library);
+    savedLibrary = library;
     return true;
   } catch {
     return false;
@@ -122,7 +124,7 @@ function persist() {
 
 function updateScene(next: Scene, replace = false) {
   scene = next;
-  library = { ...library, current: scene };
+  if (library.current !== scene) library = { ...library, current: scene };
   engine?.update(scene, replace);
   stageTitle.textContent = scene.name;
   get("scene-description").textContent = compositions[scene.preset].description;
@@ -137,7 +139,7 @@ function updateScene(next: Scene, replace = false) {
   }
   updatePlayback();
   if (replace) renderControls();
-  persist();
+  if (library !== savedLibrary) persist();
 }
 
 const editor = new LayerEditor(get("layer-editor"), (layers) =>
@@ -481,6 +483,18 @@ for (const preset of presets) {
   collection.append(card);
 }
 
+get("allmighties-back").addEventListener("click", (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (
+    library !== savedLibrary &&
+    !persist() &&
+    !window.confirm(
+      "Your scene changes could not be saved. Return to AllMighties anyway?",
+    )
+  ) {
+    event.preventDefault();
+  }
+});
 get("library-button").addEventListener("click", libraryDialog);
 get("save-button").addEventListener("click", saveDialog);
 get("export-button").addEventListener("click", exportDialog);
